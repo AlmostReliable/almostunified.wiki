@@ -5,9 +5,9 @@ For information on more specific topics, check out the side navigation to the ri
 
 ## What is Almost Unified?
 
-The mod is inspired by the idea of [UniDict]. An old, no more maintained mod from the days of 1.12.2.
+The mod is inspired by the idea of [UniDict]. An old, no longer maintained mod from the days of 1.12.2.
 
-Old versions of Minecraft used a system called the Ore Dictionary. Its purpose was to make the life of modders easier when adding new resources that might exist in other mods already. When used correctly, you could use resources from various mods in their recipes interchangeably. However, if you ever played a big modpack back in the days, you probably know that there were like 10 different ingots for each material because of many mods adding those.
+Old versions of Minecraft used a system called the Ore Dictionary. Its purpose was to make the life of modders easier when adding new resources that might exist in other mods already. When used correctly, you could use resources from various mods in their recipes interchangeably. However, if you ever played a big modpack back in the days, you probably know that there were like 10 different ingots for each material because of many mods adding them.
 
 This often resulted in a lack of storage space because all these resources from the different mods didn't stack. Additionally, some mods didn't use the dictionary correctly for their recipes so a lot of the resources were useless.
 

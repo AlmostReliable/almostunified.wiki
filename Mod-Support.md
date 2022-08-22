@@ -29,20 +29,20 @@ Read the instructions and make the changes as you wish.
 
 The mod is using the library Titanium to specify some recipe-related resources.
 
-In order to make it properly work with Almost Unified, open the `titanium-tags.toml` and make sure the `ITEM_PREFERENCE` list has the same order as the `modPriorities` list in the `unify.json` config from Almost Unified.
+In order to make it work properly with Almost Unified, open the `titanium-tags.toml` and make sure the `ITEM_PREFERENCE` list has the same order as the `modPriorities` list in the `unify.json` config from Almost Unified.
 
 ## Mystial Agriculture
 
 The mod is using the Cucumber Library to specify some recipe-related resources.
 
-In order to make it properly work with Almost Unified, open the `cucumber-common.toml` and make sure the `modTagPriorities` list has the same order as the `modPriorities` list in the `unify.json` config from Almost Unified.<br>
+In order to make it work properly with Almost Unified, open the `cucumber-common.toml` and make sure the `modTagPriorities` list has the same order as the `modPriorities` list in the `unify.json` config from Almost Unified.<br>
 Since the tag entries are generated while the game is running and cached inside the `cucumber-tags.json`, remove the file after you changed the config file.
 
 ## Tinkers Construct
 
 The mod is using the library Mantle to specify some recipe-related resources.
 
-In order to make it properly work with Almost Unified, open the `mantle-server.toml` and make sure the `tagPreferences` list has the same order as the `modPriorities` list in the `unify.json` config from Almost Unified.
+In order to make it work properly with Almost Unified, open the `mantle-server.toml` and make sure the `tagPreferences` list has the same order as the `modPriorities` list in the `unify.json` config from Almost Unified.
 
 # Unsupported Mods
 

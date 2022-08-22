@@ -22,7 +22,7 @@ For a list of known mods that are incompatible or mods that require special trea
 
 ## Is the unification reloadable?
 
-Yes. The unification process happens when recipes are loaded which means when entering the world and when you run the `reload` command.
+Yes. The unification process happens when recipes are loaded which means when entering the world or when you run the `reload` command.
 
 The configs are also reloadable because they are read before each unification process.
 
