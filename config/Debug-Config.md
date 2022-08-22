@@ -18,7 +18,7 @@ Dumps location: `logs/almostunified`
   <tbody>
     <tr>
       <td>dumpTagMap</td>
-      <td>Dumps the generated tag map based on the `unify.json` config.</td>
+      <td>Dumps the generated tag map based on the <b>unify.json</b> config.</td>
       <td>true or false</td>
     </tr>
     <tr>
