@@ -8,6 +8,13 @@ When there is a server config being mentioned, those are usually located inside 
 
 Almost Unified configs are always located in `config/almostunified`.
 
+## Botania
+
+Most recipes work fine. Only the OreChid flower needs a bit of tweaking to generate the right ores.<br>
+Since Almost Unified isn't tweaking ore generation, it's your choice what you put there. If you disabled all ore generation except from a mod like Thermal, make sure the mod with the highest priority will be Thermal as well.
+
+Open the `botania-common.toml` and adjust the `orechidPriorityMods` list.
+
 ## Immersive Engineering
 
 While the majority of the recipes work fine, the config needs a bit of tweaking to work as intended.
@@ -23,6 +30,13 @@ Read the instructions and make the changes as you wish.
 The mod is using the library Titanium to specify some recipe-related resources.
 
 In order to make it properly work with Almost Unified, open the `titanium-tags.toml` and make sure the `ITEM_PREFERENCE` list has the same order as the `modPriorities` list in the `unify.json` config from Almost Unified.
+
+## Mystial Agriculture
+
+The mod is using the Cucumber Library to specify some recipe-related resources.
+
+In order to make it properly work with Almost Unified, open the `cucumber-common.toml` and make sure the `modTagPriorities` list has the same order as the `modPriorities` list in the `unify.json` config from Almost Unified.<br>
+Since the tag entries are generated while the game is running and cached inside the `cucumber-tags.json`, remove the file after you changed the config file.
 
 ## Tinkers Construct
 
