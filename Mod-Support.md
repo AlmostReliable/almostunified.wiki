@@ -1,0 +1,35 @@
+> This page gives an overview of some special mods that are either unsupported or need special treatment in order to work with the mod.
+
+# Mods needing special Treatment
+
+**Note:**<br>
+Not all configs are located inside the config directory of your Minecraft instance. If you can't find the mentioned configs, make sure to search the subdirectories as well.<br>
+When there is a server config being mentioned, those are usually located inside the world's config directory: `YOUR_INSTANCE/saves/YOUR_WORLD/serverconfig`
+
+Almost Unified configs are always located in `config/almostunified`.
+
+## Immersive Engineering
+
+While the majority of the recipes work fine, the config needs a bit of tweaking to work as intended.
+
+Open the `immersiveengineering-common.toml` and make sure the `preferredOres` list has the same order as the `modPriorities` list in the `unify.json` config from Almost Unified.<br>
+This ensures that the ores dug by the excavator use the correct mod.
+
+For making the recycling feature of the Arc Furnace work with the resource list you want, open the `immersiveengineering-server.toml` and use the search function of your editor to find `immersiveengineering/recipes/arc_recycling_list.json`.<br>
+Read the instructions and make the changes as you wish.
+
+## Industrial Foregoing
+
+The mod is using the library Titanium to specify some recipe-related resources.
+
+In order to make it properly work with Almost Unified, open the `titanium-tags.toml` and make sure the `ITEM_PREFERENCE` list has the same order as the `modPriorities` list in the `unify.json` config from Almost Unified.
+
+## Tinkers Construct
+
+The mod is using the library Mantle to specify some recipe-related resources.
+
+In order to make it properly work with Almost Unified, open the `mantle-server.toml` and make sure the `tagPreferences` list has the same order as the `modPriorities` list in the `unify.json` config from Almost Unified.
+
+# Unsupported Mods
+
+- nothing is known so far
