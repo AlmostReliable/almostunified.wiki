@@ -12,7 +12,9 @@ When the mod is somewhat stable, we will look into liquid unification.
 
 ## Unification of Ore Generation
 
-Ore generation is not something Almost Unified modifies due to the crazy amount of different implementations by other mods. If you want to use the ore generation by a specific mod, disable the generation of other mods in their configs.
+Ore generation is not something Almost Unified modifies due to the crazy amount of different implementations by other mods. If you want to use the ore generation by a specific mod, disable the generation of other mods in their configs.<br>
+
+You could also use mods like [KubeJS] to modify world generation features.
 
 We don't have any impact on other mods and their configs.
 
@@ -30,5 +32,6 @@ For a list of known mods that act a little strange or need special treatment to 
 
 
 <!-- Links -->
+[kubejs]: https://www.curseforge.com/minecraft/mc-mods/kubejs
 [discord]: https://discord.com/invite/ThFnwZCyYY
 [issue tracker]: https://github.com/AlmostReliable/almostunified/issues

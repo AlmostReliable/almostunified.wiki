@@ -2,7 +2,7 @@
 
 ## Do you add custom resources or recipes?
 
-No, no own resources. And the mod only modifies existing recipes.
+No. We do not add any custom resources. The mod only modifies existing recipes.
 
 ## Is the ore generation unified?
 
