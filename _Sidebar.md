@@ -7,9 +7,9 @@
 - [Mod Support](Mod-Support)
 
 ## Configuration
-- [Unification Config](Config-Unify)
-- [Duplicate Config](Config-Duplicate)
-- [Debug Config](Config-Debug)
+- [Unification Config](Unification-Config)
+- [Duplicate Config](Duplicate-Config)
+- [Debug Config](Debug-Config)
 
 ## Integration
 - [KubeJS](KubeJS)
