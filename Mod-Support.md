@@ -15,6 +15,12 @@ Since Almost Unified isn't tweaking ore generation, it's your choice what you pu
 
 Open the `botania-common.toml` and adjust the `orechidPriorityMods` list.
 
+## Geolosys
+
+The mod works very well as long as you have a version installed that has [this pull request](https://github.com/oitsjustjose/Geolosys/pull/316) included.
+
+Since Geolosys overhauls the ore generation and adds its own ores and raw materials, the best way to integrate it is to set it higher than Minecraft in the priority list. That way, the chunks from Geolosys will replace the vanilla chunks.
+
 ## Immersive Engineering
 
 While the majority of the recipes work fine, the config needs a bit of tweaking to work as intended.
