@@ -26,6 +26,13 @@ Yes. The unification process happens when recipes are loaded which means when en
 
 The configs are also reloadable because they are read before each unification process.
 
+## How do I know if something was unified?
+
+Every recipe Almost Unified changes is moved to a custom namespace. Mods like [JEI], [REI] and [KubeJS] allow you to see the owning mod of a recipe.<br>
+![](images/recipe_owner.png)
+
+Additionally, you can enable dumps to see all changes that happened in the unification process. Read [this page](Debug-Config) for more information.
+
 ## Where do I find mod IDs for the config?
 
 When you are in the game, you can activate advanced tooltips by pressing `F3` + `H`. If you then hover over the item in your inventory, the tooltip will show you the item ID.
@@ -53,3 +60,6 @@ Recipe inputs will be unified to always use tags when possible so you are still 
 <!-- Links -->
 [discord]: https://discord.com/invite/ThFnwZCyYY
 [issue tracker]: https://github.com/AlmostReliable/almostunified/issues
+[jei]: https://www.curseforge.com/minecraft/mc-mods/jei
+[rei]: https://www.curseforge.com/minecraft/mc-mods/roughly-enough-items
+[kubejs]: https://www.curseforge.com/minecraft/mc-mods/kubejs
