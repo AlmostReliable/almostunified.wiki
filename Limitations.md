@@ -16,7 +16,23 @@ Ore generation is not something Almost Unified modifies due to the crazy amount 
 
 You could also use mods like [KubeJS] to modify world generation features.
 
-We don't have any impact on other mods and their configs.
+If you don't want to mess around with ore generation, you can also adjust the loot tables of the ore blocks to always drop the preferred raw material.<br>
+For this, Almost Unified exposes a [KubeJS] binding. To read more about that, read [this](KubeJS).
+
+Since loot table modification isn't an easy task when using [KubeJS] only, we recommend another mod made by us: [LootJS].<br>
+The mod allows you to programmatically change loot tables easily and it also supports loot tables added by mods. If you have [KubeJS] and [LootJS] installed, the following code is already enough to let each ore drop the preferred raw material:
+
+```js
+onEvent('lootjs', event => {
+    event.addBlockLootModifier('#forge:ores').modifyLoot('#forge:raw_materials', item => {
+        const replacement = AlmostUnified.getReplacementForItem(item);
+        if (replacement.isEmpty()) {
+            return item;
+        }
+        return replacement;
+    });
+});
+```
 
 ## Unsupported Recipe Types
 
@@ -33,5 +49,6 @@ For a list of known mods that act a little strange or need special treatment to 
 
 <!-- Links -->
 [kubejs]: https://www.curseforge.com/minecraft/mc-mods/kubejs
+[lootjs]: https://www.curseforge.com/minecraft/mc-mods/lootjs
 [discord]: https://discord.com/invite/ThFnwZCyYY
 [issue tracker]: https://github.com/AlmostReliable/almostunified/issues

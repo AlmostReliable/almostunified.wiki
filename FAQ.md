@@ -6,7 +6,7 @@ No. We do not add any custom resources. The mod only modifies existing recipes.
 
 ## Is the ore generation unified?
 
-No. Read more about this [here](https://github.com/AlmostReliable/almostunified/wiki/Limitations#unification-of-ore-generation).
+No, but you can easily modify the drops of all ores. Read more about this [here](https://github.com/AlmostReliable/almostunified/wiki/Limitations#unification-of-ore-generation).
 
 ## Are liquids unified?
 
