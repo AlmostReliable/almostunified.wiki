@@ -42,7 +42,7 @@ The part before the `:` is the mod ID.<br>
 
 ## How to unify resources with different tags?
 
-Resources are unified by the list of tags inside the `unify.json` config. Different materials need to have the configured tag in common to get unified.
+Resources are unified by the list of tags inside the `unify.json` config. Different materials need to have the configured tag in common to get unified. Since the unification process runs after tags are resolved, you can easily edit tags with a mod like [KubeJS] to allow unification of other resources.
 
 ## How to choose the dominant mod?
 
