@@ -31,20 +31,22 @@ This ensures that the ores dug by the excavator use the correct mod.
 For making the recycling feature of the Arc Furnace work with the resource list you want, open the `immersiveengineering-server.toml` and use the search function of your editor to find `immersiveengineering/recipes/arc_recycling_list.json`.<br>
 Read the instructions and make the changes as you wish.
 
-## Industrial Foregoing
+## Industrial Foregoing (Titanium)
 
 The mod is using the library Titanium to specify some recipe-related resources.
 
 In order to make it work properly with Almost Unified, open the `titanium-tags.toml` and make sure the `ITEM_PREFERENCE` list has the same order as the `modPriorities` list in the `unify.json` config from Almost Unified.
 
-## Mystial Agriculture
+## Mystial Agriculture (Cucumber)
 
 The mod is using the Cucumber Library to specify some recipe-related resources.
 
 In order to make it work properly with Almost Unified, open the `cucumber-common.toml` and make sure the `modTagPriorities` list has the same order as the `modPriorities` list in the `unify.json` config from Almost Unified.<br>
 Since the tag entries are generated while the game is running and cached inside the `cucumber-tags.json`, remove the file after you changed the config file.
 
-## Tinkers Construct
+If you are getting errors in your `latest.log` about a `ShapedTagRecipe`, make sure that the recipe type `cucumber:shaped_tag` is added to the `ignoredRecipeTypes` list inside the `unify.json` config.
+
+## Tinkers Construct (Mantle)
 
 The mod is using the library Mantle to specify some recipe-related resources.
 
