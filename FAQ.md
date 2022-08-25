@@ -56,6 +56,23 @@ No. The mod was built with the idea in mind to also support existing worlds.
 
 Recipe inputs will be unified to always use tags when possible so you are still able to use the non-dominant items for crafting.
 
+## Why are shaped crafting recipes not unified?
+
+This behavior only existed in the first versions of the early beta.
+
+If shaped crafting recipes are not unified for you, either delete the `duplicates.json` config so it is regenerated on the next unification or make sure it contains the following block inside the `overrideDuplicateRules` list:
+
+```json
+"minecraft:crafting_shaped": {
+  "ignoredFields": [
+    "pattern",
+    "conditions",
+    "key"
+  ],
+  "rules": {}
+}
+```
+
 
 <!-- Links -->
 [discord]: https://discord.com/invite/ThFnwZCyYY
