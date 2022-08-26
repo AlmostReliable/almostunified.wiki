@@ -42,7 +42,7 @@ In order to make it work properly with Almost Unified, open the `titanium-tags.t
 The mod is using the Cucumber Library to specify some recipe-related resources.
 
 In order to make it work properly with Almost Unified, open the `cucumber-common.toml` and make sure the `modTagPriorities` list has the same order as the `modPriorities` list in the `unify.json` config from Almost Unified.<br>
-Since the tag entries are generated while the game is running and cached inside the `cucumber-tags.json`, remove the file after you changed the config file. More about the tag config system of Cucumber, can be found [here](https://blakesmods.com/docs/cucumber/tags-config)
+Since the tag entries are generated while the game is running and cached inside the `cucumber-tags.json`, remove the file after you changed the config file. More about the tag config system of Cucumber, can be found [here](https://blakesmods.com/docs/cucumber/tags-config).
 
 If you are getting errors in your `latest.log` about a `ShapedTagRecipe`, make sure that the recipe type `cucumber:shaped_tag` is added to the `ignoredRecipeTypes` list inside the `unify.json` config.
 
