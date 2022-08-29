@@ -54,4 +54,8 @@ In order to make it work properly with Almost Unified, open the `mantle-server.t
 
 # Unsupported Mods
 
-- nothing is known so far
+## Oreganized Mod
+
+Most of the recipes are unified but the author sadly decided to hardcode the Cauldron recipes so Almost Unified can't modify them. If you want to use the mod, this is fine but you probably need to give it priority so their materials are used which are compatible with the Cauldron.
+
+It's not fully unsupported but since is one of the major features of the mod, it is a huge disadvantage.
