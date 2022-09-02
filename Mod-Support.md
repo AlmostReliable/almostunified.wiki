@@ -46,6 +46,12 @@ Since the tag entries are generated while the game is running and cached inside 
 
 If you are getting errors in your `latest.log` about a `ShapedTagRecipe`, make sure that the recipe type `cucumber:shaped_tag` is added to the `ignoredRecipeTypes` list inside the `unify.json` config.
 
+## Productive Bees
+
+To make bees give the preferred output, open the `productivebees-server.toml` and make sure the `preferredTagSource` list has the same order as the `modPriorities` list in the `unify.json` config from Almost Unified.
+
+Additionally, you should add the mod id `productivebees` to the list.
+
 ## Tinkers Construct (Mantle)
 
 The mod is using the library Mantle to specify some recipe-related resources.
