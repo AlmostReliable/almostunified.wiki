@@ -15,6 +15,12 @@ Since Almost Unified isn't tweaking ore generation, it's your choice what you pu
 
 Open the `botania-common.toml` and adjust the `orechidPriorityMods` list.
 
+## Create (Fabric only)
+
+The Fabric version of Create follows the Forge tag conventions which breaks the unification of Create's materials.
+
+In order to fix this, you have to properly tag Create resources like their ingots so they follow the Fabric convention.
+
 ## Geolosys
 
 The mod works very well as long as you have a version installed that has [this pull request](https://github.com/oitsjustjose/Geolosys/pull/316) included.
