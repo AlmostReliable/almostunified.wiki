@@ -52,12 +52,6 @@ Since the tag entries are generated while the game is running and cached inside 
 
 If you are getting errors in your `latest.log` about a `ShapedTagRecipe`, make sure that the recipe type `cucumber:shaped_tag` is added to the `ignoredRecipeTypes` list inside the `unify.json` config.
 
-## Occultism
-
-Occultism adds the Cut Copper block to the `forge:storage_blocks/copper` tag which results in Cut Copper being the dominant storage block. This also results in a duplication bug in the Stonecutter.
-
-To fix this, remove the tag from the Cut Copper block.
-
 ## Productive Bees
 
 To make bees give the preferred output, open the `productivebees-server.toml` and make sure the `preferredTagSource` list has the same order as the `modPriorities` list in the `unify.json` config from Almost Unified.
