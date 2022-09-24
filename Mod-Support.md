@@ -15,6 +15,12 @@ Since Almost Unified isn't tweaking ore generation, it's your choice what you pu
 
 Open the `botania-common.toml` and adjust the `orechidPriorityMods` list.
 
+## Chisels and Bits
+
+The mod adds the `storage_blocks/copper` tag to the Cut Copper block. This results in the Cut Copper being picked as the priority item and also introduces a dupe bug in the Stonecutter. In order to fix it, remove the tag from the Cut Copper block.
+
+The issue is tracked [here](https://github.com/ChiselsAndBits/Chisels-and-Bits/issues/1001).
+
 ## Create (Fabric 1.18 only)
 
 The Fabric version of Create follows the Forge tag conventions which breaks the unification of Create's materials. In order to fix this, you have to properly tag Create resources e.g. their ingots so they follow the Fabric convention.
