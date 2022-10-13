@@ -64,6 +64,14 @@ To make bees give the preferred output, open the `productivebees-server.toml` an
 
 Additionally, you should add the mod id `productivebees` to the list.
 
+## Refined Storage
+
+If your pack has Refined Storage and Applied Energistics installed, you probably want to unify the use of Silicon. However, for some reason, Refined Storage decided to tag their Silicon with the proper tag and a custom mod-internal tag. And for their own recipes, they use the mod-internal tag.
+
+So adding something like `forge:silicon` to your `unify.json` config will have no effect. You have to adjust the Refined Storage recipes manually so they make use of the shared tag.
+
+We are working on a config solution for this at the moment.
+
 ## Tinkers Construct (Mantle)
 
 The mod is using the library Mantle to specify some recipe-related resources.
