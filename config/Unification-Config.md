@@ -13,14 +13,14 @@ If you don't find the config, make sure you already loaded a world once.
   </thead>
   <tbody>
     <tr>
+      <td>modPriorities</td>
+      <td>List of mods to define a priority for the items to choose from.</td>
+      <td>["minecraft", "kubejs", "crafttweaker", "create", "thermal", "immersiveengineering", "mekanism"]</td>
+    </tr>
+    <tr>
       <td>stoneStrata</td>
       <td>List of stone types which are used to filter out different stone types in recipe results.</td>
       <td>["nether", "deepslate", "granite", "diorite", "andesite"]</td>
-    </tr>
-    <tr>
-      <td>materials</td>
-      <td>List of the materials to unify.</td>
-      <td>["iron", "gold", "emerald", "bronze"]</td>
     </tr>
     <tr>
       <td>tags</td>
@@ -28,9 +28,14 @@ If you don't find the config, make sure you already loaded a world once.
       <td>["forge:nuggets/{material}", "forge:ingots/{material}", "silicon"]</td>
     </tr>
     <tr>
-      <td>modPriorities</td>
-      <td>List of mods to define a priority for the items to choose from.</td>
-      <td>["minecraft", "kubejs", "crafttweaker", "create", "thermal", "immersiveengineering", "mekanism"]</td>
+      <td>materials</td>
+      <td>List of the materials to unify.</td>
+      <td>["iron", "gold", "emerald", "bronze"]</td>
+    </tr>
+    <tr>
+      <td>priorityOverrides</td>
+      <td>Override the priority mod for a specific tag.</td>
+      <td>{"forge:ingots/tin": "mekanism"}</td>
     </tr>
     <tr>
       <td>ignoredTags</td>
