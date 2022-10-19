@@ -32,6 +32,11 @@ If you don't find the config, make sure you already loaded a world once.
       <td>Override rules for specific recipe types.</td>
       <td>See below</td>
     </tr>
+    <tr>
+      <td>strictMode</td>
+      <td>Whether the duplicate check should be strict.</td>
+      <td>See below</td>
+    </tr>
   </tbody>
 </table>
 
@@ -70,3 +75,10 @@ Recipe types can be overridden to follow different rules, e.g. for the `minecraf
     }
   }
 ```
+
+## `strictMode`
+
+Default value: `false`
+
+The `strictMode` defines the duplicate checking strategy. When `false` (default), recipes that were unified are only checked against other recipes that were unified, thus not checking against any recipes that already existed in the game before the unification process.<br>
+When `true`, all unified recipes will be checked against all existing recipes of the same recipe type, including recipes that were not unified. This is useful if you want to make sure that no duplicate recipes exist in your modpack. The disadvantage is that this will take a bit longer to process.
