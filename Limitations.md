@@ -29,6 +29,7 @@ onEvent('lootjs', event => {
         if (replacement.isEmpty()) {
             return item;
         }
+        replacement.setCount(item.getCount());
         return replacement;
     });
 });
