@@ -49,6 +49,14 @@ The mod is using the library Titanium to specify some recipe-related resources.
 
 In order to make it work properly with Almost Unified, open the `titanium-tags.toml` and make sure the `ITEM_PREFERENCE` list has the same order as the `modPriorities` list in the `unify.json` config from Almost Unified.
 
+## Industrial Revolution
+
+The mod is using the wrong recipe JSON key for smelting and blasting recipes. It uses `cookingTime` instead of `cookingtime` which is also ignored by Mojang so it isn't taken into account.
+
+Due to the incorrect JSON key, recipes from the mod are not properly detected as duplicates. To fix this, you have to ignore the `cookingTime` key inside your `duplicates.json` config.
+
+[Tracking Issue](https://github.com/GabrielOlvH/Industrial-Revolution/issues/498)
+
 ## Mystial Agriculture (Cucumber)
 
 The mod is using the Cucumber Library to specify some recipe-related resources.
