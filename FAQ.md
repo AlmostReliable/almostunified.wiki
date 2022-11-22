@@ -28,8 +28,7 @@ The configs are also reloadable because they are read before each unification pr
 
 ## How do I know if something was unified?
 
-Every recipe Almost Unified changes is moved to a custom namespace. Mods like [JEI], [REI] and [KubeJS] allow you to see the owning mod of a recipe.<br>
-![](images/recipe_owner.png)
+Every recipe Almost Unified changes has a little icon attached to it when you look it up in [JEI] or [REI].
 
 Additionally, you can enable dumps to see all changes that happened in the unification process. Read [this page](Debug-Config) for more information.
 
@@ -50,28 +49,19 @@ The dominant mod is chosen by the `modPriorities` list in the `unify.json` confi
 
 When a dominant item can't be retrieved from the mod with the highest priority, the next mod in the list will be chosen. This continues all the way to the bottom.
 
+Unlisted mods automatically have the lowest priority.
+
 ## Will unified items become useless?
 
 No. The mod was built with the idea in mind to also support existing worlds.
 
-Recipe inputs will be unified to always use tags when possible so you are still able to use the non-dominant items for crafting.
+Recipe inputs will be unified to always use tags when possible so you are still able to use the non-dominant items for crafting but there should be no way to obtain them anymore.
 
 ## Why are shaped crafting recipes not unified?
 
 This behavior only existed in the first versions of the early beta.
 
-If shaped crafting recipes are not unified for you, either delete the `duplicates.json` config so it is regenerated on the next unification or make sure it contains the following block inside the `overrideDuplicateRules` list:
-
-```json
-"minecraft:crafting_shaped": {
-  "ignoredFields": [
-    "pattern",
-    "conditions",
-    "key"
-  ],
-  "rules": {}
-}
-```
+If shaped crafting recipes are not unified for you, either delete the `duplicates.json` config so it is regenerated on the next unification.
 
 
 <!-- Links -->
