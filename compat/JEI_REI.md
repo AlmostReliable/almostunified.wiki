@@ -5,7 +5,7 @@ When resources are unified, the dominant items become the owners of all recipes.
 The integration hides non-dominant items so they won't show up in recipes anymore.<br>
 This also ensures that non-dominant items are not accidentally encoded in automated recipes for mods like Applied Energistics 2 or Refined Storage.
 
-This setting can be tweaked inside the `unify.json` config with the `itemsHidingJeiRei` property which is enabled by default.
+This setting can be tweaked inside the `unify.json` config with the `hideJeiRei` property which is enabled by default.
 
 
 <!-- Links -->

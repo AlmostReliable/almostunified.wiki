@@ -30,6 +30,10 @@ The [KubeJS] integration provides utility functions for your scripts to easily m
       <td>AlmostUnified.getItemIds(tag)</td>
       <td>Returns the list of all item ids as strings in the given tag. It will only accept tags from the config.</td>
     </tr>
+    <tr>
+      <td>AlmostUnified.getUnifyConfig()</td>
+      <td>Returns the unify config object.<br>You can look at <a href="https://github.com/AlmostReliable/almostunified/blob/1.18/Common/src/main/java/com/almostreliable/unified/config/UnifyConfig.java">this class</a> for available methods.</td>
+    </tr>
   </tbody>
 </table>
 
