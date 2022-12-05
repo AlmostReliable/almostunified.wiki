@@ -56,6 +56,28 @@ The key `rules` defines how specific entries in the recipe JSONs should be treat
 
 Currently, possible values for the rules are `HigherRule` and `LowerRule`. The `HigherRule` will choose the recipe with the higher value for the entry and the `LowerRule` will choose the recipe with the lower value for the entry.
 
+The key `shouldSanitize` defines whether the recipes should be transformed to catch edge cases where the absence of a count of 1 is not treated equally to the presence of a count of 1.
+
+As an example, with this option turned on (`true`), the following snippets would be considered equal:
+```json
+"output": {
+  "item": "minecraft:iron_ingot"
+}
+```
+```json
+"output": {
+  "item": "minecraft:iron_ingot",
+  "count": 1
+}
+```
+```json
+"output": "minecraft:iron_ingot"
+```
+
+This option is turned off by default. It is not recommended to turn this on in the default rules because it increases load times. Instead, turn it on for specific recipe types that you know have this problem.
+
+You should only see this issue appear if you have recipes that are directly injected into the recipe manager with mods like JAOPCA or Emendatus Enigmatica.
+
 ### `overrideDuplicateRules`
 
 This option is an object that allows you to override the default duplicate rules mentioned above for specific recipe types. The key is the recipe type and the value is an object with the same structure as the `defaultDuplicateRules` option.
@@ -91,7 +113,8 @@ In an average modpack with around 300 mods, the `strictMode` takes around 50 sec
       "cookingtime": "HigherRule",
       "energy": "HigherRule",
       "experience": "HigherRule"
-    }
+    },
+    "shouldSanitize": false
   },
   "overrideDuplicateRules": {
     "minecraft:crafting_shaped": {
@@ -101,7 +124,8 @@ In an average modpack with around 300 mods, the `strictMode` takes around 50 sec
         "key",
         "group"
       ],
-      "rules": {}
+      "rules": {},
+      "shouldSanitize": false
     }
   },
   "strictMode": false
@@ -123,7 +147,8 @@ In an average modpack with around 300 mods, the `strictMode` takes around 50 sec
       "cookingtime": "HigherRule",
       "energy": "HigherRule",
       "experience": "HigherRule"
-    }
+    },
+    "shouldSanitize": false
   },
   "overrideDuplicateRules": {
     "minecraft:crafting_shaped": {
@@ -133,7 +158,8 @@ In an average modpack with around 300 mods, the `strictMode` takes around 50 sec
         "key",
         "group"
       ],
-      "rules": {}
+      "rules": {},
+      "shouldSanitize": false
     }
   },
   "strictMode": false
