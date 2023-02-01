@@ -31,6 +31,37 @@ dependencies {
 }
 ```
 
+### Create a simple adapter
+```java
+public class AlmostUnifiedAdapter {
+    public static boolean isLoaded() {
+        // For Forge:
+        return ModList.get().isLoaded("almostunified");
+        
+        // For Fabric:
+        return FabricLoader.getInstance().isModLoaded("almostunified");
+    }
+
+    public Item getPreferredItemForTag(TagKey<Item> tag) {
+        if (isLoaded()) {
+            return Adapter.getPreferredItemForTag(tag);
+        }
+
+        return Registry.ITEM.getTag(tag)
+                .map(HolderSet.ListBacked::stream)
+                .flatMap(Stream::findFirst)
+                .map(Holder::value)
+                .orElse(null);
+    }
+
+    private static class Adapter {
+        public static Item getPreferredItemForTag(TagKey<Item> tag) {
+            return AlmostUnifiedLookup.INSTANCE.getPreferredItemForTag(tag);
+        }
+    }
+}
+```
+
 <!-- Links -->
 [blamejared]: https://maven.blamejared.com
 [maven_common_badge]: https://img.shields.io/maven-metadata/v?color=C71A36&label=Latest%20version&logo=Latest%20version&metadataUrl=https%3A%2F%2Fmaven.blamejared.com%2Fcom%2Falmostreliable%2Fmods%2Falmostunified-common%2Fmaven-metadata.xml&style=flat-square
