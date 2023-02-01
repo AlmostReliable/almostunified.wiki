@@ -42,11 +42,14 @@ public class AlmostUnifiedAdapter {
         return FabricLoader.getInstance().isModLoaded("almostunified");
     }
 
+    @Nullable
     public Item getPreferredItemForTag(TagKey<Item> tag) {
         if (isLoaded()) {
             return Adapter.getPreferredItemForTag(tag);
         }
 
+        // Default behavior when AU is not loaded. 
+        // This example code will just use the first item in the tag.
         return Registry.ITEM.getTag(tag)
                 .map(HolderSet.ListBacked::stream)
                 .flatMap(Stream::findFirst)
@@ -55,6 +58,8 @@ public class AlmostUnifiedAdapter {
     }
 
     private static class Adapter {
+        
+        @Nullable
         public static Item getPreferredItemForTag(TagKey<Item> tag) {
             return AlmostUnifiedLookup.INSTANCE.getPreferredItemForTag(tag);
         }
