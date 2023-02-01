@@ -13,5 +13,6 @@
 - [Debug Config](Debug-Config)
 
 ## Integration
+- [API](API)
 - [KubeJS](KubeJS)
 - [JEI/REI](JEI_REI)
