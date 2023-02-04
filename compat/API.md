@@ -43,7 +43,7 @@ public class AlmostUnifiedAdapter {
     }
 
     @Nullable
-    public Item getPreferredItemForTag(TagKey<Item> tag) {
+    public static Item getPreferredItemForTag(TagKey<Item> tag) {
         if (isLoaded()) {
             return Adapter.getPreferredItemForTag(tag);
         }
