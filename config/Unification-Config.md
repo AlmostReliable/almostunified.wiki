@@ -42,6 +42,11 @@ If you don't find the config, make sure you already loaded a world once.
       <td>{"forge:ingots/tin": "mekanism"}</td>
     </tr>
     <tr>
+      <td>tagOwnerships</td>
+      <td>Specify tags that should be converted to other tags.</td>
+      <td>See below</td>
+    </tr>
+    <tr>
       <td>ignoredTags</td>
       <td>List of tags to ignore for unification.<br>Placeholders like <b>{material}</b> can't be used here.</td>
       <td>["forge:nuggets/copper"]</td>
@@ -71,7 +76,39 @@ If you don't find the config, make sure you already loaded a world once.
 
 ## Tag Ownerships
 
-todo
+This option allows you define tags that should be converted to other tags.<br>
+Tags that group other under them are called owner tags while the tags that are grouped are called reference tags.
+
+An owner tag can host multiple reference tags. Owner tags must be part of the unify tag list while reference tags should not.
+
+This feature can be used to merge tags with different formats so that all recipes can make use of them.
+
+### Example
+
+Let's say some mods use the tag `forge:coals` to group their custom coal items while another mod is using `forge:gems/coal`. Both of
+them also add recipes where they use their own tags. When you define both of these tags in the unify config, the recipes will be unified
+but they will never use the same ingredients because the tags differ. And they are also not detected as duplicates.
+
+The same principle could be applied to Fabric, where some mods use the convention `c:tin_ingots` while other mods use the Forge styled
+variant `c:ingots/tin`.
+
+To solve this problem, you can define the config option like this:
+```json
+"tagOwnerships": {
+  "forge:coals": [
+    "forge:gems/coal"
+  ],
+  "c:tin_ingots": [
+    "c:ingots/tin",
+    "some_mod:tin_ingots"
+  ]
+}
+```
+As you can see, you can assign multiple reference tags to an owner tag.
+
+The unification will automatically add all items of each reference tag to the owner tag and then replace all occurrences
+of the reference tags in recipes with the owner tag.<br>
+After that, it will automatically hide all items of the grouped tags that are not the dominant item.
 
 ## Default Config
 
@@ -160,6 +197,7 @@ todo
     "zinc"
   ],
   "priorityOverrides": {},
+  "tagOwnerships": {},
   "ignoredTags": [],
   "ignoredItems": [],
   "ignoredRecipeTypes": [
@@ -267,6 +305,7 @@ todo
     "zinc"
   ],
   "priorityOverrides": {},
+  "tagOwnerships": {},
   "ignoredTags": [],
   "ignoredItems": [],
   "ignoredRecipeTypes": [],
