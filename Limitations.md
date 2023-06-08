@@ -22,8 +22,22 @@ For this, Almost Unified exposes a [KubeJS] binding. To read more about that, re
 Since loot table modification isn't an easy task when using [KubeJS] only, we recommend another mod made by us: [LootJS].<br>
 The mod allows you to programmatically change loot tables easily and it also supports loot tables added by mods. If you have [KubeJS] and [LootJS] installed, the following code is already enough to let each ore drop the preferred raw material:
 
+1.18
 ```js
 onEvent('lootjs', event => {
+    event.addBlockLootModifier('#forge:ores').modifyLoot('#forge:raw_materials', item => {
+        const replacement = AlmostUnified.getReplacementForItem(item);
+        if (replacement.isEmpty()) {
+            return item;
+        }
+        replacement.setCount(item.getCount());
+        return replacement;
+    });
+});
+```
+1.19
+```js
+LootJS.modifiers(event => {
     event.addBlockLootModifier('#forge:ores').modifyLoot('#forge:raw_materials', item => {
         const replacement = AlmostUnified.getReplacementForItem(item);
         if (replacement.isEmpty()) {
