@@ -110,6 +110,10 @@ The unification will automatically add all items of each reference tag to the ow
 of the reference tags in recipes with the owner tag.<br>
 After that, it will automatically hide all items of the grouped tags that are not the dominant item.
 
+## Tag Inheritance
+
+TODO
+
 ## Default Config
 
 ### Forge
