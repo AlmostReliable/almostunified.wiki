@@ -47,6 +47,11 @@ If you don't find the config, make sure you already loaded a world once.
       <td>See below</td>
     </tr>
     <tr>
+      <td>tagInheritance</td>
+      <td>Specify item or block tags that should be inherited by dominant items.</td>
+      <td>See below</td>
+    </tr>
+    <tr>
       <td>ignoredTags</td>
       <td>List of tags to ignore for unification.<br>Placeholders like <b>{material}</b> can't be used here.</td>
       <td>["forge:nuggets/copper"]</td>
@@ -112,7 +117,72 @@ After that, it will automatically hide all items of the grouped tags that are no
 
 ## Tag Inheritance
 
-TODO
+This option allows you to define tags that should be inherited by dominant items.<br>
+There are two different options for defining item tags and block tags.
+
+### Item Tag Inheritance
+
+Looking at item tag inheritance, the following example could be used if a mod decides to have their own iron ingot variant
+which you want to use instead of the vanilla one.
+
+```json
+"itemTagInheritanceMode": "deny",
+"itemTagInheritance": {
+  "minecraft:beacon_payment_items": [
+    "c:iron_ingots",
+    "forge:ingots/iron"
+  ]
+}
+```
+
+Assuming you set up the rest of the config correctly, so that the new iron ingot is the dominant one, Almost Unified
+will automatically hide the vanilla iron ingot from JEI/REI and transform all recipes so they output the new iron ingot.
+
+However, as you may know, there are plenty of game mechanics that depend on tags, such as the beacon payment items.<br>
+If the mod author of the new iron ingot didn't add the tag `minecraft:beacon_payment_items` to their item, the game
+mechanic would not work with the new iron ingot.
+
+Instead of messing with tags yourself, you can now use Almost Unified directly to add the tag to the new iron ingot.<br>
+The key within the `itemTagInheritance` object has to be the tag you want to allow inheritance for.
+And the value array needs to contain all unify tags that should be allowed to inherit it.<br>
+Remember that unify tags are tags that you defined in your unify config. The tag will only be inherited by the dominant item.
+
+### Block Tag Inheritance
+
+Block tags are often used by mods to define which blocks can be used for specific structures or even multiblocks.
+
+The config for block tags works pretty much like the config for item tag inheritance but the key has to be a block tag instead.<br>
+The value array, however, still needs to contain unify **item** tags. This is because Almost Unified will work based on the item
+tags of the blocks.
+
+Think about a scenario where you have two mods adding a steel block. Mod A also has a multiblock that makes use of the steel block
+via its block tag but you want mod B to take priority. Sadly, mod B's steel block doesn't have the required tag so it wouldn't be
+valid for mod A's multiblock structure.<br>
+Since mod B's steel block doesn't have the block tag, it wouldn't be possible to define it in the config. That's why you have to
+use the item tag instead.
+
+This example could look like this:
+```json
+"blockTagInheritanceMode": "deny",
+"blockTagInheritance": {
+  "mod_a:valid_multiblock_block": [
+    "c:steel_blocks",
+    "forge:storage_blocks/steel"
+  ]
+}
+```
+
+### Tag Inheritance Mode
+
+Possible values: `allow`, `deny`<br>
+Default value: `allow`
+
+The tag inheritance mode will define how the inheritance config objects are being used.<br>
+By default, the mode is set to `allow` meaning you have to explicitly allow inheritance for tags.
+
+If you set the mode to `deny`, you have to explicitly deny inheritance for tags. This means that if you don't define any
+tags in the config while the mode is set to `deny`, all tags will be inherited by the dominant item. This behavior is
+**not recommended** because it can lead to unexpected results.
 
 ## Default Config
 
@@ -202,6 +272,10 @@ TODO
   ],
   "priorityOverrides": {},
   "tagOwnerships": {},
+  "itemTagInheritanceMode": "allow",
+  "itemTagInheritance": {},
+  "blockTagInheritanceMode": "allow",
+  "blockTagInheritance": {},
   "ignoredTags": [],
   "ignoredItems": [],
   "ignoredRecipeTypes": [
@@ -234,18 +308,6 @@ TODO
     "andesite"
   ],
   "tags": [
-    "c:nuggets/{material}",
-    "c:dusts/{material}",
-    "c:gears/{material}",
-    "c:gems/{material}",
-    "c:ingots/{material}",
-    "c:raw_materials/{material}",
-    "c:ores/{material}",
-    "c:plates/{material}",
-    "c:rods/{material}",
-    "c:wires/{material}",
-    "c:storage_blocks/{material}",
-    "c:storage_blocks/raw_{material}",
     "c:{material}_nuggets",
     "c:{material}_dusts",
     "c:{material}_gears",
@@ -255,8 +317,11 @@ TODO
     "c:{material}_ores",
     "c:{material}_plates",
     "c:{material}_rods",
+    "c:{material}_blocks",
     "c:{material}_wires",
     "c:{material}_storage_blocks",
+    "c:raw_{material}_ores",
+    "c:raw_{material}_blocks",
     "c:raw_{material}_storage_blocks"
   ],
   "materials": [
@@ -310,6 +375,10 @@ TODO
   ],
   "priorityOverrides": {},
   "tagOwnerships": {},
+  "itemTagInheritanceMode": "allow",
+  "itemTagInheritance": {},
+  "blockTagInheritanceMode": "allow",
+  "blockTagInheritance": {},
   "ignoredTags": [],
   "ignoredItems": [],
   "ignoredRecipeTypes": [],
