@@ -50,9 +50,9 @@ This option is an object with two keys: `ignoredFields` and `rules`.
 
 The key `ignoredFields` is a list that describes which entries to ignore in recipe JSONs when comparing two of them to check if they are equal.<br>
 A good example would be the `conditions` key since recipes could be equal even though they have different conditions.<br>
-Another exapmle would be the `group` entry because it describes the recipe category inside the recipe book and is not relevant for the recipe strucutre itself.
+Another example would be the `group` entry because it describes the recipe category inside the recipe book and is not relevant to the recipe structure itself.
 
-The key `rules` defines how specific entries in the recipe JSONs should be treated when they have different values. Since the duplicate checks try to find a dominant recipe and removes all others, this criteria defines which recipe to keep in the end.<br> The `cookingtime` entry for example defines the number of ticks a smelting recipe requires to finish. If two mods add the same recipe for an ore but they differ in their cooking time, you can define which recipe should be picked in this way.
+The key `rules` defines how specific entries in the recipe JSONs should be treated when they have different values. Since the duplicate checks try to find a dominant recipe and remove all others, this criteria defines which recipe to keep in the end.<br> The `cookingtime` entry for example defines the number of ticks a smelting recipe requires to finish. If two mods add the same recipe for an ore but they differ in their cooking time, you can define which recipe should be picked in this way.
 
 Currently, possible values for the rules are `HigherRule` and `LowerRule`. The `HigherRule` will choose the recipe with the higher value for the entry and the `LowerRule` will choose the recipe with the lower value for the entry.
 
@@ -82,7 +82,7 @@ You should only see this issue appear if you have recipes that are directly inje
 
 This option is an object that allows you to override the default duplicate rules mentioned above for specific recipe types. The key is the recipe type and the value is an object with the same structure as the `defaultDuplicateRules` option.
 
-Note: The override rules are not applied additionally to the default rules but replace them completely. That means that if you want to keep the default rules for a recipe type, you have to copy them over to the override rule.
+Note: The override rules are not applied additionally to the default rules but replace them completely. That means that if you want to keep the default rules for a recipe type, you have to copy them over to the overriding rule.
 
 ### `strictMode`
 
@@ -140,7 +140,7 @@ In an average modpack with around 300 mods, the `strictMode` takes around 50 sec
   "ignoredRecipes": [],
   "defaultDuplicateRules": {
     "ignoredFields": [
-      "fabric:conditions",
+      "fabric:load_conditions",
       "group"
     ],
     "rules": {
@@ -153,7 +153,7 @@ In an average modpack with around 300 mods, the `strictMode` takes around 50 sec
   "overrideDuplicateRules": {
     "minecraft:crafting_shaped": {
       "ignoredFields": [
-        "fabric:conditions",
+        "fabric:load_conditions",
         "pattern",
         "key",
         "group"
