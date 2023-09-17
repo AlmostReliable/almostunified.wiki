@@ -67,6 +67,8 @@ public class AlmostUnifiedAdapter {
 }
 ```
 
+For other methods that can be used inside your custom integration, see the rest of [the lookup interface](https://github.com/AlmostReliable/almostunified/blob/1.19.2/Common/src/main/java/com/almostreliable/unified/api/AlmostUnifiedLookup.java).
+
 <!-- Links -->
 [blamejared]: https://maven.blamejared.com
 [maven_common_badge]: https://img.shields.io/maven-metadata/v?color=C71A36&label=Latest%20version&logo=Latest%20version&metadataUrl=https%3A%2F%2Fmaven.blamejared.com%2Fcom%2Falmostreliable%2Fmods%2Falmostunified-common%2Fmaven-metadata.xml&style=flat-square
