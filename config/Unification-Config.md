@@ -42,6 +42,11 @@ If you don't find the config, make sure you already loaded a world once.
       <td>{"forge:ingots/tin": "mekanism"}</td>
     </tr>
     <tr>
+      <td>customTags</td>
+      <td>Add items to existing or new tags.</td>
+      <td>See below</td>
+    </tr>
+    <tr>
       <td>tagOwnerships</td>
       <td>Specify tags that should be converted to other tags.</td>
       <td>See below</td>
@@ -78,6 +83,10 @@ If you don't find the config, make sure you already loaded a world once.
     </tr>
   </tbody>
 </table>
+
+## Custom Tags
+
+TODO
 
 ## Tag Ownerships
 
