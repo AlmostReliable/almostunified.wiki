@@ -86,7 +86,21 @@ If you don't find the config, make sure you already loaded a world once.
 
 ## Custom Tags
 
-TODO
+Custom tags allow you to add items to existing tags or to completely new tags without the need for an additional tool
+like KubeJS, CraftTweaker or datapacks.
+
+The structure of the config option is as follows:
+```json
+"customTags": {
+  "some:tag": [
+    "some:item",
+    "some:other_item"
+  ]
+}
+```
+
+The key of the object is the tag you want to add items to. The value array contains all items that should be added to the tag.<br>
+The tag as well as all items need to be valid resource locations. If the tag doesn't exist, it will be created automatically.
 
 ## Tag Ownerships
 
@@ -280,6 +294,7 @@ tags in the config while the mode is set to `deny`, all tags will be inherited b
     "zinc"
   ],
   "priorityOverrides": {},
+  "customTags": {},
   "tagOwnerships": {},
   "itemTagInheritanceMode": "allow",
   "itemTagInheritance": {},
@@ -304,9 +319,9 @@ tags in the config while the mode is set to `deny`, all tags will be inherited b
     "kubejs",
     "crafttweaker",
     "create",
-    "thermal",
-    "immersiveengineering",
-    "mekanism"
+    "techreborn",
+    "modern_industrialization",
+    "indrev"
   ],
   "stoneStrata": [
     "stone",
@@ -383,6 +398,7 @@ tags in the config while the mode is set to `deny`, all tags will be inherited b
     "zinc"
   ],
   "priorityOverrides": {},
+  "customTags": {},
   "tagOwnerships": {},
   "itemTagInheritanceMode": "allow",
   "itemTagInheritance": {},
@@ -390,7 +406,9 @@ tags in the config while the mode is set to `deny`, all tags will be inherited b
   "blockTagInheritance": {},
   "ignoredTags": [],
   "ignoredItems": [],
-  "ignoredRecipeTypes": [],
+  "ignoredRecipeTypes": [
+    "cucumber:shaped_tag"
+  ],
   "ignoredRecipes": [],
   "itemsHidingJeiRei": true
 }
