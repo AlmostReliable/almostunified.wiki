@@ -88,6 +88,10 @@ In order to make it work properly with Almost Unified, open the `mantle-server.t
 
 # Unsupported Mods
 
+## IndustrialCraft 2 Classic
+
+Completely unsupported. The mod bypasses the vanilla systems for recipes and loot. It's closed source and licensed all rights reserved. The authors show no interest in being compatible with other mods. There is nothing we can do about that.
+
 ## Oreganized Mod
 
 Most of the recipes are unified but the author sadly decided to hardcode the Cauldron recipes so Almost Unified can't modify them. If you want to use the mod, this is fine but you probably need to give it priority so their materials are used which are compatible with the Cauldron.
