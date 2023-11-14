@@ -88,6 +88,10 @@ In order to make it work properly with Almost Unified, open the `mantle-server.t
 
 # Unsupported Mods
 
+## Embers Rekindled
+
+Somewhat unsupported. The mod developer refuses to follow JSON serialization conventions and also doesn't accept any pull requests to fix this. They use separate recipe types for the same recipes just to have tag-based outputs (which are fine) but then serialize them to a primitive.
+
 ## IndustrialCraft 2 Classic
 
 Completely unsupported. The mod bypasses the vanilla systems for recipes and loot. It's closed source and licensed all rights reserved. The authors show no interest in being compatible with other mods. There is nothing we can do about that.
