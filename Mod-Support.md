@@ -43,12 +43,6 @@ This ensures that the ores dug by the excavator use the correct mod.
 For making the recycling feature of the Arc Furnace work with the resource list you want, open the `immersiveengineering-server.toml` and use the search function of your editor to find `immersiveengineering/recipes/arc_recycling_list.json`.<br>
 Read the instructions and make the changes as you wish.
 
-## Industrial Foregoing (Titanium)
-
-The mod is using the library Titanium to specify some recipe-related resources.
-
-In order to make it work properly with Almost Unified, open the `titanium-tags.toml` and make sure the `ITEM_PREFERENCE` list has the same order as the `modPriorities` list in the `unify.json` config from Almost Unified.
-
 ## Industrial Revolution
 
 The mod is using the wrong recipe JSON key for smelting and blasting recipes. It uses `cookingTime` instead of `cookingtime` which is also ignored by Mojang so it isn't taken into account.
@@ -59,11 +53,6 @@ Due to the incorrect JSON key, recipes from the mod are not properly detected as
 
 ## Mystial Agriculture (Cucumber)
 
-The mod is using the Cucumber Library to specify some recipe-related resources.
-
-In order to make it work properly with Almost Unified, open the `cucumber-common.toml` and make sure the `modTagPriorities` list has the same order as the `modPriorities` list in the `unify.json` config from Almost Unified.<br>
-Since the tag entries are generated while the game is running and cached inside the `cucumber-tags.json`, remove the file after you changed the config file. More about the tag config system of Cucumber, can be found [here](https://blakesmods.com/docs/cucumber/tags-config).
-
 If you are getting errors in your `latest.log` about a `ShapedTagRecipe`, make sure that the recipe type `cucumber:shaped_tag` is added to the `ignoredRecipeTypes` list inside the `unify.json` config.
 
 ## Productive Bees
@@ -71,14 +60,6 @@ If you are getting errors in your `latest.log` about a `ShapedTagRecipe`, make s
 To make bees give the preferred output, open the `productivebees-server.toml` and make sure the `preferredTagSource` list has the same order as the `modPriorities` list in the `unify.json` config from Almost Unified.
 
 Additionally, you should add the mod id `productivebees` to the list.
-
-## Refined Storage
-
-If your pack has Refined Storage and Applied Energistics installed, you probably want to unify the use of Silicon. However, for some reason, Refined Storage decided to tag their Silicon with the proper tag and a custom mod-internal tag. And for their own recipes, they use the mod-internal tag.
-
-So adding something like `forge:silicon` to your `unify.json` config will have no effect. You have to adjust the Refined Storage recipes manually so they make use of the shared tag.
-
-We are working on a config solution for this at the moment.
 
 ## Tinkers Construct (Mantle)
 
