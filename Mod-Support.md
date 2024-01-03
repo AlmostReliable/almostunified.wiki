@@ -1,4 +1,4 @@
-> This page gives an overview of some special mods that are either unsupported or need special treatment in order to work with the mod.
+> This page gives an overview of some special mods that are either unsupported or need special treatment to work with the mod.
 
 # Mods needing special Treatment
 
@@ -17,21 +17,9 @@ Open the `botania-common.toml` and adjust the `orechidPriorityMods` list.
 
 ## Chisels and Bits
 
-The mod adds the `storage_blocks/copper` tag to the Cut Copper block. This results in the Cut Copper being picked as the priority item and also introduces a dupe bug in the Stonecutter. In order to fix it, remove the tag from the Cut Copper block.
+The mod adds the `storage_blocks/copper` tag to the Cut Copper block. This results in the Cut Copper being picked as the priority item and also introduces a dupe bug in the Stonecutter. To fix it, remove the tag from the Cut Copper block.
 
 The issue is tracked [here](https://github.com/ChiselsAndBits/Chisels-and-Bits/issues/1001).
-
-## Create (Fabric 1.18 only)
-
-The Fabric version of Create follows the Forge tag conventions which breaks the unification of Create's materials. In order to fix this, you have to properly tag Create resources e.g. their ingots so they follow the Fabric convention.
-
-If you don't want to mess with tags, you can also use [CreatePlus](https://www.curseforge.com/minecraft/mc-mods/createplus) as an alternative which is available on CurseForge and Modrinth.
-
-## Geolosys
-
-The mod works very well as long as you have a version installed that has [this pull request](https://github.com/oitsjustjose/Geolosys/pull/316) included.
-
-Since Geolosys overhauls the ore generation and adds its own ores and raw materials, the best way to integrate it is to set it higher than Minecraft in the priority list. That way, the chunks from Geolosys will replace the vanilla chunks.
 
 ## Immersive Engineering
 
@@ -40,7 +28,7 @@ While the majority of the recipes work fine, the config needs a bit of tweaking 
 Open the `immersiveengineering-common.toml` and make sure the `preferredOres` list has the same order as the `modPriorities` list in the `unify.json` config from Almost Unified.<br>
 This ensures that the ores dug by the excavator use the correct mod.
 
-For making the recycling feature of the Arc Furnace work with the resource list you want, open the `immersiveengineering-server.toml` and use the search function of your editor to find `immersiveengineering/recipes/arc_recycling_list.json`.<br>
+To make the recycling feature of the Arc Furnace work with the resource list you want, open the `immersiveengineering-server.toml` and use the search function of your editor to find `immersiveengineering/recipes/arc_recycling_list.json`.<br>
 Read the instructions and make the changes as you wish.
 
 ## Industrial Revolution
@@ -49,36 +37,46 @@ The mod is using the wrong recipe JSON key for smelting and blasting recipes. It
 
 Due to the incorrect JSON key, recipes from the mod are not properly detected as duplicates. To fix this, you have to ignore the `cookingTime` key inside your `duplicates.json` config.
 
-[Tracking Issue](https://github.com/GabrielOlvH/Industrial-Revolution/issues/498)
+The issue is tracked [here](https://github.com/GabrielOlvH/Industrial-Revolution/issues/498).
 
-## Mystial Agriculture (Cucumber)
+## Mystical Agriculture (Cucumber)
 
-If you are getting errors in your `latest.log` about a `ShapedTagRecipe`, make sure that the recipe type `cucumber:shaped_tag` is added to the `ignoredRecipeTypes` list inside the `unify.json` config.
+If you are getting errors in your `latest.log` about a `ShapedTagRecipe`, make sure that the recipe type `cucumber:shaped_tag` is added to the `ignoredRecipeTypes` list inside the `unify.json` config. It should be included by default.
 
 ## Productive Bees
 
 To make bees give the preferred output, open the `productivebees-server.toml` and make sure the `preferredTagSource` list has the same order as the `modPriorities` list in the `unify.json` config from Almost Unified.
 
-Additionally, you should add the mod id `productivebees` to the list.
-
 ## Tinkers Construct (Mantle)
 
 The mod is using the library Mantle to specify some recipe-related resources.
 
-In order to make it work properly with Almost Unified, open the `mantle-server.toml` and make sure the `tagPreferences` list has the same order as the `modPriorities` list in the `unify.json` config from Almost Unified.
+To make it work properly with Almost Unified, open the `mantle-server.toml` and make sure the `tagPreferences` list has the same order as the `modPriorities` list in the `unify.json` config from Almost Unified.
 
 # Unsupported Mods
 
+## Blue Skies
+
+Completely unsupported.
+
+The mod bypasses the vanilla system for recipes. It's closed source and licensed all rights reserved. It's a weird mix of dummy recipes types and recipe manager mixins to inject their recipes on the fly.
+
 ## Embers Rekindled
 
-Somewhat unsupported. The mod developer refuses to follow JSON serialization conventions and also doesn't accept any pull requests to fix this. They use separate recipe types for the same recipes just to have tag-based outputs (which are fine) but then serialize them to a primitive so we can't replace anything. As of right now, they are also not interested in a pull request adding Almost Unified integration to their mod directly.
+Mostly supported.<br>
+Exceptions are the stamping recipes and tag stamping recipes.
+
+The mod developer uses a unique JSON serialization which we can't unify even with special handling. They are not interested in changing it nor accept any pull requests to fix this. They use separate recipe types for the same recipes to have tag-based outputs but then serialize them to a primitive so we can't replace anything. As of right now, they are also not interested in a pull request adding Almost Unified integration to their mod directly.
 
 ## IndustrialCraft 2 Classic
 
-Completely unsupported. The mod bypasses the vanilla systems for recipes and loot. It's closed source and licensed all rights reserved. The authors show no interest in being compatible with other mods. There is nothing we can do about that.
+Completely unsupported.
+
+The mod bypasses the vanilla systems for recipes and loot. It's closed source and licensed all rights reserved. The authors show no interest in being compatible with other mods. There is nothing we can do about that.
 
 ## Oreganized Mod
 
-Most of the recipes are unified but the author sadly decided to hardcode the Cauldron recipes so Almost Unified can't modify them. If you want to use the mod, this is fine but you probably need to give it priority so their materials are used which are compatible with the Cauldron.
+Mostly supported.<br>
+Exceptions are the cauldron recipes.
 
-It's not fully unsupported but since is one of the major features of the mod, it is a huge disadvantage.
+The author decided to hardcode the Cauldron recipes so Almost Unified can't modify them. If you want to use the mod, this is fine but you probably need to give it priority so their materials are used which are compatible with the Cauldron.
