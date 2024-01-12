@@ -61,13 +61,6 @@ Completely unsupported.
 
 The mod bypasses the vanilla system for recipes. It's closed source and licensed all rights reserved. It's a weird mix of dummy recipes types and recipe manager mixins to inject their recipes on the fly.
 
-## Embers Rekindled
-
-Mostly supported.<br>
-Exceptions are the stamping recipes and tag stamping recipes.
-
-The mod developer uses a unique JSON serialization which we can't unify even with special handling. They are not interested in changing it nor accept any pull requests to fix this. They use separate recipe types for the same recipes to have tag-based outputs but then serialize them to a primitive so we can't replace anything. As of right now, they are also not interested in a pull request adding Almost Unified integration to their mod directly.
-
 ## IndustrialCraft 2 Classic
 
 Completely unsupported.
