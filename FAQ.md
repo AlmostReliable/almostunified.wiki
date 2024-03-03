@@ -59,7 +59,7 @@ Recipe inputs will be unified to always use tags when possible so you are still 
 
 ## Can you disable the indicator icon in recipe viewers?
 
-Short answer: no
+Short answer: no<br>
 [Long answer](https://github.com/AlmostReliable/almostunified/issues/12)
 
 
