@@ -44,7 +44,7 @@ Think about having two mods (modA and modB) that both add Silver Ore. Additional
 
 If one of those recipes doesn't accept a tag as input, Almost Unify will change that. Furthermore, it will pick one of the Silver Ingots as the dominant item depending on the mod priority list inside the `unify.json` config. The dominant Silver Ingot will then be used as output for all recipes no matter the mod.
 
-After the unification process, you will end up with some equal recipes. Almost Unified will merge them and change their namespace so it's visible that the recipe was changed. In the end, you will have recipes that accept tags as inputs and only the dominant item as output. Duplicate recipes are gone.
+After the unification process, you will end up with some equal recipes. Recipe viewers like [JEI]/[REI] will also show an indicator if a recipe was unified. In the end, you will have recipes that accept tags as inputs and only the dominant item as output. Duplicate recipes are gone.
 
 ## More Information
 
