@@ -15,12 +15,6 @@ Since Almost Unified isn't tweaking ore generation, it's your choice what you pu
 
 Open the `botania-common.toml` and adjust the `orechidPriorityMods` list.
 
-## Chisels and Bits
-
-The mod adds the `storage_blocks/copper` tag to the Cut Copper block. This results in the Cut Copper being picked as the priority item and also introduces a dupe bug in the Stonecutter. To fix it, remove the tag from the Cut Copper block.
-
-The issue is tracked [here](https://github.com/ChiselsAndBits/Chisels-and-Bits/issues/1001).
-
 ## Immersive Engineering
 
 While the majority of the recipes work fine, the config needs a bit of tweaking to work as intended.
