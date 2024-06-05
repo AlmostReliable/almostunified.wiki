@@ -27,7 +27,7 @@ dependencies {
 ### Forge [![Maven][maven_forge_badge]][maven_forge_link]
 ```groovy
 dependencies {
-    modApi(fg.deobf("com.almostreliable.mods:almostunified-forge:<version>"))
+    compileOnly(fg.deobf("com.almostreliable.mods:almostunified-forge:<version>"))
 }
 ```
 
