@@ -8,6 +8,13 @@ When there is a server config being mentioned, those are usually located inside 
 
 Almost Unified configs are always located in `config/almostunified`.
 
+## Better Nether & Better End
+
+These mods have materials that act as gold and iron replacements. To properly support them without overwriting vanilla materials, you should add them to the ignore list like this.
+```json
+"ignoredItems": [".*thallasium.*", ".*cincinnasite.*"]
+```
+
 ## Botania
 
 Most recipes work fine. Only the OreChid flower needs a bit of tweaking to generate the right ores.<br>
