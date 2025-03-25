@@ -22,6 +22,17 @@ Since Almost Unified isn't tweaking ore generation, it's your choice what you pu
 
 Open the `botania-common.toml` and adjust the `orechidPriorityMods` list.
 
+## Enchanted: Witchcraft
+
+The mod recipes don't support ingredients and should be excluded from the unification process or they will throw errors. Add the following recipe types to the recipe type ignore list.
+```
+"enchanted:distilling",
+"enchanted:byproduct",
+"enchanted:kettle",
+"enchanted:witch_cauldron",
+"enchanted:spinning"
+```
+
 ## Immersive Engineering
 
 While the majority of the recipes work fine, the config needs a bit of tweaking to work as intended.
