@@ -1,4 +1,4 @@
-**Welcome to the Almost Unified wiki!**
+**This wiki is only for Minecraft 1.20 and below. For a newer version, please refer to the [new wiki](https://docs.almostreliable.com/almostunified)!**
 
 This page gives you a brief overview of the functionality and features of the mod.<br>
 For information on more specific topics, check out the side navigation to the right.
